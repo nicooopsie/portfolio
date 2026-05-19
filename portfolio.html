@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venice Ruth C. Abarado — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1612;
+    --paper: #f5f1ea;
+    --paper-warm: #ebe4d6;
+    --accent: #8b2e1f;
+    --muted: #8a8275;
+    --rule: #d4cbb8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Top masthead */
+  .masthead {
+    border-bottom: 1px solid var(--ink);
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 50;
+  }
+
+  .masthead nav { display: flex; gap: 2.5rem; }
+  .masthead nav a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .masthead nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+  .masthead nav a:hover { color: var(--accent); }
+  .masthead nav a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    padding: 4rem 3rem 8rem;
+    border-bottom: 1px solid var(--ink);
+    position: relative;
+  }
+
+  .issue-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(3rem, 9vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    font-variation-settings: "opsz" 144;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    font-variation-settings: "opsz" 144;
+  }
+
+  .hero-meta {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    font-weight: 400;
+    max-width: 28rem;
+    margin-left: auto;
+  }
+
+  .hero-meta .lede {
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .hero-meta .body {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  /* Section labels */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  /* PROFILE / FEATURE */
+  .feature {
+    padding: 7rem 3rem;
+    border-bottom: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+  }
+
+  .feature-sidebar { position: sticky; top: 6rem; align-self: start; }
+
+  .feature-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+  }
+  .feature-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .dropcap::first-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 5.5rem;
+    float: left;
+    line-height: 0.85;
+    margin: 0.3rem 0.6rem 0 0;
+    font-weight: 500;
+    color: var(--accent);
+    font-variation-settings: "opsz" 144;
+  }
+
+  .feature-text p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 1.4rem;
+    color: var(--ink);
+  }
+
+  .pull-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    line-height: 1.3;
+    color: var(--accent);
+    margin: 3rem 0;
+    padding: 2rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-weight: 400;
+  }
+
+  /* WORKS / PROJECTS */
+  .works {
+    padding: 7rem 3rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .works-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .works-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .works-title em { font-style: italic; color: var(--accent); }
+
+  .works-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    gap: 3rem;
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+    transition: background 0.4s;
+    cursor: default;
+    position: relative;
+  }
+
+  .project:hover {
+    background: var(--paper-warm);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .project-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    padding-top: 0.6rem;
+  }
+
+  .project-body {
+    max-width: 38rem;
+  }
+
+  .project-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .project-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .project-title em { font-style: italic; }
+
+  .project-desc {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .project-stats {
+    display: flex;
+    gap: 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .project-stats strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  .project-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-align: right;
+    padding-top: 0.6rem;
+  }
+
+  /* TOOLKIT */
+  .toolkit {
+    padding: 7rem 3rem;
+    border-bottom: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+  }
+
+  .toolkit-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .toolkit-title em { font-style: italic; color: var(--accent); }
+
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+  }
+
+  .toolkit-cat h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .toolkit-cat ul {
+    list-style: none;
+  }
+
+  .toolkit-cat li {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    padding: 0.4rem 0;
+    color: var(--ink);
+  }
+  .toolkit-cat li em {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-left: 0.5rem;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 8rem 3rem;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139,46,31,0.15), transparent 60%);
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .contact-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: rgba(245, 241, 234, 0.5);
+    margin-bottom: 2rem;
+  }
+
+  .contact-headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 3rem;
+  }
+  .contact-headline em {
+    font-style: italic;
+    color: #d4906f;
+    font-weight: 400;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(245, 241, 234, 0.2);
+  }
+
+  .contact-item h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(245, 241, 234, 0.5);
+    margin-bottom: 0.8rem;
+  }
+
+  .contact-item a, .contact-item p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    color: var(--paper);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-item a:hover { color: #d4906f; }
+
+  /* COLOPHON */
+  .colophon {
+    padding: 2rem 3rem;
+    background: var(--ink);
+    color: rgba(245, 241, 234, 0.4);
+    border-top: 1px solid rgba(245, 241, 234, 0.1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .hero-title { animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .hero-meta { animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .masthead { padding: 1rem 1.5rem; }
+    .masthead nav { gap: 1.2rem; }
+    .hero, .feature, .works, .toolkit, .contact { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero-grid, .feature, .toolkit { grid-template-columns: 1fr; gap: 3rem; }
+    .feature-sidebar { position: static; }
+    .project { grid-template-columns: 1fr; gap: 1rem; padding: 3rem 0; }
+    .project-year { text-align: left; }
+    .toolkit-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .colophon { flex-direction: column; gap: 0.5rem; }
+    .works-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div>VRA — Vol. I, MMXXVI</div>
+  <nav>
+    <a href="#feature">Profile</a>
+    <a href="#works">Works</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div>Quezon City</div>
+</header>
+
+<section class="hero">
+  <div class="issue-info">
+    <span>Issue No. 01</span>
+    <span>The Portfolio</span>
+    <span>Established 2023</span>
+  </div>
+
+  <div class="hero-grid">
+    <h1 class="hero-title">Venice<br>Ruth <em>C.</em><br>Abarado</h1>
+    <div class="hero-meta">
+      <p class="lede">A student of systems, stories, and the spaces in between — building at the intersection of data, design, and decision.</p>
+      <p class="body">Currently reading Management Information Systems at the Ateneo de Manila University, with a specialization in Data Science &amp; Analytics. DOST-SEI Merit Scholar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="feature" id="feature">
+  <aside class="feature-sidebar">
+    <div class="section-label">The Profile</div>
+    <h2 class="feature-headline">A short essay on <em>how I work.</em></h2>
+  </aside>
+
+  <article class="feature-text">
+    <p class="dropcap">There is a particular kind of satisfaction in watching a number on a spreadsheet become a decision, and a decision become a result. It is the reason I gravitated toward Management Information Systems — not for the code itself, but for what code can resolve. For three years I have moved between data, operations, and design, and I have come to believe that the most interesting problems do not respect those borders.</p>
+
+    <p>I have run festivals that generated six-figure profits, negotiated partnerships across student organizations, drafted standard operating procedures, and learned the unglamorous art of vendor coordination. None of these are technical problems in the textbook sense. All of them, I have found, are improved by people who think in systems.</p>
+
+    <blockquote class="pull-quote">"The most valuable contributions sit at the intersections — where data meets decision, and strategy meets execution."</blockquote>
+
+    <p>My approach is straightforward: I show up early, I read the documentation, and I ask one more question than feels comfortable. I am drawn to teams that take craft seriously and that treat interns as future colleagues rather than temporary labor. I am, above all, learning — and I take that seriously.</p>
+  </article>
+</section>
+
+<section class="works" id="works">
+  <header class="works-header">
+    <h2 class="works-title">Selected <em>Works</em></h2>
+    <div class="works-count">Five Entries / 2024 — 2026</div>
+  </header>
+
+  <article class="project">
+    <div class="project-number">№ 01</div>
+    <div class="project-body">
+      <div class="project-category">Operations · Event Production</div>
+      <h3 class="project-title">FlowerFest <em>2025</em></h3>
+      <p class="project-desc">As Deputy for Resource Generation and Project Manager, led cross-functional coordination of marketing, logistics, and supplier partnerships for the Ateneo Resident Students' Association's annual festival. Managed timelines and vendor relationships to deliver smooth booth operations across multiple days.</p>
+      <div class="project-stats">
+        <div><strong>₱108,000</strong>profit generated</div>
+        <div><strong>10+ vendors</strong>coordinated</div>
+      </div>
+    </div>
+    <div class="project-year">August 2024<br>— May 2025</div>
+  </article>
+
+  <article class="project">
+    <div class="project-number">№ 02</div>
+    <div class="project-body">
+      <div class="project-category">Operations · Merchandise</div>
+      <h3 class="project-title">ARSA Resource Generation, <em>Operations</em></h3>
+      <p class="project-desc">Oversaw the marketing and logistics of merchandise operations alongside a rentals service, coordinating with student clients on inventory needs. Built repeatable processes for inquiry-to-fulfillment that scaled across a recurring revenue stream.</p>
+      <div class="project-stats">
+        <div><strong>₱121,510</strong>merchandise revenue</div>
+        <div><strong>₱27,950</strong>rentals profit</div>
+      </div>
+    </div>
+    <div class="project-year">August 2025<br>— Present</div>
+  </article>
+
+  <article class="project">
+    <div class="project-number">№ 03</div>
+    <div class="project-body">
+      <div class="project-category">External Affairs · Partnerships</div>
+      <h3 class="project-title">Rizal Library <em>Ambassadors</em></h3>
+      <p class="project-desc">As Associate Vice President for External Linkages and Partnerships, managed external partnerships supporting RLA's projects and members. Oversaw partner deliverables according to formal Partnership Agreements while driving measurable engagement growth.</p>
+      <div class="project-stats">
+        <div><strong>+10%</strong>event participation</div>
+        <div><strong>12 months</strong>tenure</div>
+      </div>
+    </div>
+    <div class="project-year">January 2025<br>— December 2025</div>
+  </article>
+
+  <article class="project">
+    <div class="project-number">№ 04</div>
+    <div class="project-body">
+      <div class="project-category">Communications · Information Design</div>
+      <h3 class="project-title">KUAN <em>Information Dissemination</em></h3>
+      <p class="project-desc">Served as Undersecretary of Information Dissemination for Katipunan Uban Sa Ateniyang Nagkahiusa, leading the development and distribution of information materials. Enhanced communication consistency across the organization's initiatives through email and dedicated channels.</p>
+      <div class="project-stats">
+        <div><strong>Multi-channel</strong>distribution</div>
+        <div><strong>One year</strong>of leadership</div>
+      </div>
+    </div>
+    <div class="project-year">May 2024<br>— May 2025</div>
+  </article>
+
+  <article class="project">
+    <div class="project-number">№ 05</div>
+    <div class="project-body">
+      <div class="project-category">Design · Community</div>
+      <h3 class="project-title">UXS <em>Hosting</em></h3>
+      <p class="project-desc">Hosted and supported a month-long UX design competition with the Ateneo User Experience Society, promoting user-centered design principles. Coordinated event communications and participant engagement initiatives across the competition cycle.</p>
+      <div class="project-stats">
+        <div><strong>One month</strong>competition</div>
+        <div><strong>UX advocacy</strong>focus</div>
+      </div>
+    </div>
+    <div class="project-year">April 2025<br>— Present</div>
+  </article>
+</section>
+
+<section class="toolkit" id="toolkit">
+  <div>
+    <div class="section-label">The Toolkit</div>
+    <h2 class="toolkit-title">Tools <em>of the trade.</em></h2>
+  </div>
+
+  <div class="toolkit-grid">
+    <div class="toolkit-cat">
+      <h4>Programming</h4>
+      <ul>
+        <li>Python</li>
+        <li>Java</li>
+        <li>JavaScript</li>
+        <li>HTML &amp; CSS</li>
+        <li>C#</li>
+      </ul>
+    </div>
+    <div class="toolkit-cat">
+      <h4>Design &amp; UX</h4>
+      <ul>
+        <li>Figma</li>
+        <li>Canva</li>
+        <li>Wireframing</li>
+      </ul>
+    </div>
+    <div class="toolkit-cat">
+      <h4>Practice</h4>
+      <ul>
+        <li>Project Management</li>
+        <li>Operations Management</li>
+        <li>SOP Building</li>
+      </ul>
+    </div>
+    <div class="toolkit-cat">
+      <h4>Communication</h4>
+      <ul>
+        <li>Written</li>
+        <li>Verbal</li>
+        <li>Digital</li>
+        <li>Documentation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-label">— The Correspondence</div>
+    <h2 class="contact-headline">Let us <em>begin</em><br>a conversation.</h2>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <h5>Electronic Mail</h5>
+        <a href="mailto:vabarado@gmail.com">vabarado@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <h5>Telephone</h5>
+        <p>+63 917 715 1585</p>
+      </div>
+      <div class="contact-item">
+        <h5>Professional Network</h5>
+        <a href="#" target="_blank">LinkedIn — Venice Ruth Abarado</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="colophon">
+  <div>© MMXXVI — Set in Fraunces &amp; Inter Tight</div>
+  <div>Quezon City · Philippines</div>
+</footer>
+
+</body>
+</html>
